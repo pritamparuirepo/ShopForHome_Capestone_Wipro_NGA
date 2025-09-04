@@ -1,0 +1,72 @@
+<!-- 
+  *** FIX IS HERE ***
+  We wrap the entire content in a single *ngIf that unwraps the observable.
+  The 'items' variable will only exist when (cartItems$ | async) is not null.
+-->
+<div *ngIf="(cartItems$ | async) as items; else loading">
+  <div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+
+    <!-- Show this section if the cart is empty -->
+    <div *ngIf="items.length === 0" class="empty-cart">
+      <p>Your cart is currently empty.</p>
+      <a routerLink="/products" class="btn-shop">Continue Shopping</a>
+    </div>
+
+    <!-- Show this section if the cart has items -->
+    <div *ngIf="items.length > 0">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- We now loop over the safe 'items' variable -->
+          <tr *ngFor="let item of items">
+            <td>
+              <div class="product-info">
+                <img [src]="item.product.imageUrl || 'https://placehold.co/100x100?text=No+Image'" alt="{{ item.product.name }}">
+                <div>
+                  <strong>{{ item.product.name }}</strong>
+                  <p>{{ item.product.category?.name || 'Uncategorized' }}</p>
+                </div>
+              </div>
+            </td>
+            <td>{{ item.product.price | currency:'USD' }}</td>
+            <td>
+              <div class="quantity-controls">
+                <button (click)="decreaseQuantity(item)" class="quantity-btn">-</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="increaseQuantity(item)" class="quantity-btn">+</button>
+              </div>
+            </td>
+            <td>{{ (item.product.price * item.quantity) | currency:'USD' }}</td>
+            <td>
+              <button (click)="removeFromCart(item.productId)" class="remove-btn">
+                &times;
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <h3>Total: {{ cartTotal | currency:'USD' }}</h3>
+        <button class="btn-checkout">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- This template will be shown while the observable is loading -->
+<ng-template #loading>
+  <div class="cart-container">
+    <p>Loading cart...</p>
+  </div>
+</ng-template>
+

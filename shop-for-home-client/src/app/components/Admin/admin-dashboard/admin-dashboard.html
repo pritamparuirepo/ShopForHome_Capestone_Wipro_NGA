@@ -1,0 +1,52 @@
+<div class="admin-layout">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Admin Panel</h3>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <!-- 
+          routerLinkActive will automatically add the 'active-link' class 
+          to the link of the currently active route.
+        -->
+        <li>
+          <a routerLink="users" routerLinkActive="active-link">
+            <i class="fa-solid fa-users"></i> User Management
+          </a>
+        </li>
+        <li>
+          <a routerLink="products" routerLinkActive="active-link">
+            <i class="fa-solid fa-box-archive"></i> Product Management
+          </a>
+        </li>
+        <li>
+          <a routerLink="upload" routerLinkActive="active-link">
+            <i class="fa-solid fa-file-csv"></i> Bulk Upload
+          </a>
+        </li>
+        <li>
+          <a routerLink="stock" routerLinkActive="active-link">
+            <i class="fa-solid fa-warehouse"></i> Stock Management
+          </a>
+        </li>
+        <li>
+          <a routerLink="reports" routerLinkActive="active-link">
+            <i class="fa-solid fa-chart-line"></i> Sales Reports
+          </a>
+        </li>
+        <li>
+          <a routerLink="coupons" routerLinkActive="active-link">
+            <i class="fa-solid fa-tags"></i> Discount Coupons
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- The router-outlet will display the component for the active child route -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

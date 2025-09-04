@@ -1,0 +1,106 @@
+<div class="container">
+  <h2>Our Bestsellers</h2>
+
+  <!-- START: Category Filter Section -->
+  <div class="category-filters">
+    <button (click)="loadAllProducts()" [class.active]="selectedCategoryId === null">
+      All Products
+    </button>
+    <button *ngFor="let category of categories" (click)="filterByCategory(category.id)" [class.active]="selectedCategoryId === category.id">
+      {{ category.name }}
+    </button>
+  </div>
+  <!-- END: Category Filter Section -->
+
+  <!-- START: Filter Button -->
+  <div class="filter-button-container">
+    <button class="filter-btn" (click)="toggleFilterModal()">
+      Filter
+      <i class="fa-solid fa-filter"></i>
+    </button>
+  </div>
+  <!-- END: Filter Button -->
+
+  <div *ngIf="isLoading" class="loading-indicator">
+    <p>Loading products...</p>
+  </div>
+
+  <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+    <p>No products found in this category.</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="product-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <div class="product-image-container">
+        <img [src]="product.imageUrl || 'https://placehold.co/400x400?text=No+Image'" alt="{{ product.name }}">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-category">{{ product.category?.name || 'Uncategorized' }}</p>
+        <p class="product-price">{{ product.price | currency:'USD' }}</p>
+        <!--
+          *** FIX IS HERE ***
+          Added the (click) event to call the addToCart method, passing the current product.
+        -->
+        <button class="add-to-cart-btn" (click)="addToCart(product)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Modal (no changes needed here) -->
+<div class="filter-modal-overlay" [class.active]="showFilterModal">
+  <div class="filter-modal">
+    <div class="modal-header">
+      <h3>Filter Products</h3>
+      <button (click)="toggleFilterModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="applyFilters()">
+          <!-- Search Input -->
+          <h4>Search</h4>
+          <div class="form-group">
+              <input type="text" [(ngModel)]="filter.searchTerm" name="searchTerm" placeholder="Search products...">
+          </div>
+          <!-- Price Filter -->
+          <h4>Price Range</h4>
+          <div class="form-group">
+              <label for="minPrice">Min Price</label>
+              <input type="number" id="minPrice" [(ngModel)]="filter.minPrice" name="minPrice">
+          </div>
+          <div class="form-group">
+              <label for="maxPrice">Max Price</label>
+              <input type="number" id="maxPrice" [(ngModel)]="filter.maxPrice" name="maxPrice">
+          </div>
+          <!-- Rating Filter -->
+          <h4>Minimum Rating</h4>
+          <div class="form-group">
+              <label for="minRating">Min Rating</label>
+              <select id="minRating" [(ngModel)]="filter.minRating" name="minRating">
+                  <option [ngValue]="undefined">Any</option>
+                  <option [ngValue]="5">5 Stars</option>
+                  <option [ngValue]="4">4 Stars & Up</option>
+                  <option [ngValue]="3">3 Stars & Up</option>
+                  <option [ngValue]="2">2 Stars & Up</option>
+                  <option [ngValue]="1">1 Star & Up</option>
+              </select>
+          </div>
+          <!-- Category Filter -->
+          <h4>Category</h4>
+          <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" [(ngModel)]="filter.categoryId" name="categoryId">
+                  <option [ngValue]="undefined">All Categories</option>
+                  <option *ngFor="let category of categories" [ngValue]="category.id">
+                      {{ category.name }}
+                  </option>
+              </select>
+          </div>
+          <div class="modal-footer">
+              <button type="button" (click)="resetFilters()">Reset</button>
+              <button type="submit">Apply Filters</button>
+          </div>
+      </form>
+    </div>
+  </div>
+</div>

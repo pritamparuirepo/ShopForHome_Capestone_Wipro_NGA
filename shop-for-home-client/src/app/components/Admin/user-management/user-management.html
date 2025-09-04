@@ -1,0 +1,41 @@
+<div class="management-container">
+  <div class="header">
+    <h2>User Management</h2>
+    <button class="btn btn-primary">Add New User</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-indicator">
+    <p>Loading users...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.userName }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <button class="btn btn-secondary">Edit</button>
+            <button class="btn btn-danger" (click)="deleteUser(user.id)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="users.length === 0">
+            <td colspan="4" class="no-users">No users found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
