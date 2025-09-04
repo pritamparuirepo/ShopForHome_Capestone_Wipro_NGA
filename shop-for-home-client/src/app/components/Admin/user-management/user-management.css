@@ -90,3 +90,70 @@ tr:hover {
 .error-message {
   color: #dc3545;
 }
+/* --- Modal Styles --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 { margin: 0; }
+.close-btn { background: none; border: none; font-size: 1.75rem; cursor: pointer; color: #888; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.form-control { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; transition: border-color 0.2s; }
+.form-control:focus { border-color: #007bff; outline: none; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+
+/* --- Validation Styles --- */
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+.invalid-feedback {
+  color: #dc3545;
+  font-size: 0.875em;
+  margin-top: 0.25rem;
+}
+
+/* General styles */
+.container { padding: 2rem; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.loading-indicator, .empty-state { text-align: center; padding: 2rem; color: #666; }
+.user-table { width: 100%; border-collapse: collapse; }
+.user-table th, .user-table td { border: 1px solid #ddd; padding: 0.8rem; text-align: left; }
+.user-table th { background-color: #f4f4f4; }
+.actions { display: flex; gap: 0.5rem; }
+.btn { padding: 0.6rem 1.2rem; border: none; border-radius: 5px; cursor: pointer; color: white; display: inline-flex; align-items: center; gap: 0.5rem; transition: background-color 0.2s; }
+.btn i { font-size: 0.9em; }
+.btn-primary { background-color: #007bff; }
+.btn-primary:hover { background-color: #0056b3; }
+.btn-secondary { background-color: #6c757d; }
+.btn-secondary:hover { background-color: #5a6268; }
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #c82333; }
+

@@ -169,3 +169,4 @@ C:\Users\prita\OneDrive\Desktop\Capstone\ShopForHome.Api\obj\Debug\net9.0\refint
 C:\Users\prita\OneDrive\Desktop\Capstone\ShopForHome.Api\obj\Debug\net9.0\ShopForHome.Api.pdb
 C:\Users\prita\OneDrive\Desktop\Capstone\ShopForHome.Api\obj\Debug\net9.0\ShopForHome.Api.genruntimeconfig.cache
 C:\Users\prita\OneDrive\Desktop\Capstone\ShopForHome.Api\obj\Debug\net9.0\ref\ShopForHome.Api.dll
+C:\Users\prita\OneDrive\Desktop\Capstone\ShopForHome.Api\obj\Debug\net9.0\ShopForHome.Api.sourcelink.json

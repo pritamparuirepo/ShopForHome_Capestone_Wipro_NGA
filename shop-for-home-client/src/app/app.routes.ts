@@ -7,7 +7,7 @@ import { RegisterComponent } from './components/register/register';
 // --- START: Import Admin Components ---
 import { AdminDashboard } from './components/Admin/admin-dashboard/admin-dashboard';
 import { UserManagementComponent } from './components/Admin/user-management/user-management';
-
+import { ProductManagementComponent } from './components/Admin/product-management/product-management';
 // --- END: Import Admin Components ---
 
 // --- START: Import Guards ---
@@ -39,6 +39,8 @@ export const appRoutes: Routes = [
       // Each of these child components will render inside the <router-outlet> 
       // of the AdminDashboardComponent.
       { path: 'users', component: UserManagementComponent },
+      { path: 'product', component:ProductManagementComponent },
+      
 
       // { path: 'reports', component: SalesReportsComponent }, // Example for a future component
       // { path: 'coupons', component: CouponsComponent },     // Example for a future component
