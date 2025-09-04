@@ -135,7 +135,7 @@ public class AdminController : ControllerBase
         var categories = await _context.Categories.ToListAsync();
         return Ok(categories);
     }
-    
+    //
 
     // --- DTOs ---
     public class ProductDto
