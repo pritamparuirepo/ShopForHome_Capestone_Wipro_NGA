@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShopForHome.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7b32587a77b079eaa23e4031b7d2b906c23600e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6b2d3830677c6fa3891c293a529be2f4b8895b50")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShopForHome.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShopForHome.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

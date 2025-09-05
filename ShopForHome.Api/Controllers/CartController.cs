@@ -94,10 +94,9 @@ namespace ShopForHome.Api.Controllers
             await _context.SaveChangesAsync();
             return Ok();
         }
-        // --- END: New Endpoint to Update Quantity ---
+        // --- END ---
 
 
-        // --- START: New Endpoint to Remove Item ---
         // DELETE: api/cart/5 (where 5 is the ProductId)
         [HttpDelete("{productId}")]
         public async Task<IActionResult> RemoveFromCart(int productId)
@@ -115,7 +114,7 @@ namespace ShopForHome.Api.Controllers
             await _context.SaveChangesAsync();
             return Ok();
         }
-        // --- END: New Endpoint to Remove Item ---
+        // --- END ---
     }
 
     public class CartItemDto
@@ -124,4 +123,3 @@ namespace ShopForHome.Api.Controllers
         public int Quantity { get; set; }
     }
 }
-

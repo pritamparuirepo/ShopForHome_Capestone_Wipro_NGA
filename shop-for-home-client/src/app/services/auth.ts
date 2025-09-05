@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, tap } from 'rxjs'; // <-- Import tap
+import { Observable, BehaviorSubject, tap } from 'rxjs'; 
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 
@@ -8,7 +8,7 @@ import { jwtDecode } from 'jwt-decode';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:5201/api/accounts'; // Corrected API path
+  private apiUrl = 'http://localhost:5201/api/accounts'; 
   private loggedInSubject = new BehaviorSubject<boolean>(false);
   private adminSubject = new BehaviorSubject<boolean>(false);
 
@@ -26,7 +26,7 @@ export class AuthService {
     }
   }
   
-  // --- START: THE CRITICAL FIX IS HERE ---
+  
   login(credentials: any): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/login`, credentials).pipe(
       tap(response => {
@@ -44,7 +44,7 @@ export class AuthService {
       })
     );
   }
-  // --- END: THE CRITICAL FIX IS HERE ---
+  
 
   register(user: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, user);

@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="header">
+    <h2>Stock Management</h2>
+  </div>
+
+  <!-- START: Low Stock Notifications -->
+  <div *ngIf="lowStockProducts.length > 0" class="notifications-panel">
+    <h4><i class="icon-warning"></i> Low Stock Alerts</h4>
+    <ul>
+      <li *ngFor="let product of lowStockProducts">
+        <strong>{{ product.name }}</strong> is running low with only <strong>{{ product.stockQuantity }}</strong> items left.
+      </li>
+    </ul>
+  </div>
+  <!-- END: Low Stock Notifications -->
+
+  <div *ngIf="isLoading" class="loading-indicator">
+    <p>Loading stock levels...</p>
+  </div>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <table *ngIf="!isLoading && stockLevels.length > 0" class="data-table">
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Category</th>
+        <th>Stock Quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of stockLevels" [class.low-stock-row]="product.stockQuantity < 10">
+        <td>{{ product.name }}</td>
+        <td>{{ product.categoryName }}</td>
+        <td>{{ product.stockQuantity }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && stockLevels.length === 0 && !errorMessage" class="empty-state">
+    <p>No product stock information found.</p>
+  </div>
+</div>

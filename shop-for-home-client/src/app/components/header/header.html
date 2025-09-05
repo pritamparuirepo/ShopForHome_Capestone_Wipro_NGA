@@ -4,7 +4,7 @@
 </div>
 <nav>
 <ul class="flex space-x-4">
-<!-- These links are always visible -->
+
 <li>
 <a href="/" class="hover:underline">Home</a>
 </li>
@@ -20,6 +20,11 @@
       </span>
     </a>
   </li>
+  <li *ngIf="isLoggedIn" >
+        <a routerLink="/wishlist" class="nav-icon">
+          <i class="icon-heart"></i> Wishlist
+        </a>
+      </li>
   
   <!-- Login/Register are only visible when the user is NOT logged in -->
   <li *ngIf="!isLoggedIn">

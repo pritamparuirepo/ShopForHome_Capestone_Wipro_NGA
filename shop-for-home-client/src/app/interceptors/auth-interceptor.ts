@@ -14,7 +14,7 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     // 1. Get the authentication token from localStorage.
-    //    Make sure you are saving the token here after a successful login!
+    
     const authToken = localStorage.getItem('authToken');
 
     // 2. If a token exists, clone the request and add the Authorization header.

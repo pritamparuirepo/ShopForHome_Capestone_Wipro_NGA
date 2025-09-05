@@ -27,6 +27,8 @@ namespace ShopForHome.Api.Models
         // This is the navigation property. It should NOT be marked as [Required].
         // Entity Framework handles this relationship automatically.
         public virtual Category Category { get; set; } = null!;
+
+        
     }
 }
 

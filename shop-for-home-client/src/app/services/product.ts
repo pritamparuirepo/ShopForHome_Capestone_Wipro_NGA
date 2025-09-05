@@ -10,11 +10,6 @@ export class ProductService {
 
   constructor(private http: HttpClient) { }
 
-  /**
-   * Fetches all products with optional filtering.
-   * @param filters An object containing optional filter criteria.
-   * @returns An Observable of the product array.
-   */
   getProducts(filters?: { minPrice?: number; maxPrice?: number; minRating?: number; categoryId?: number; searchTerm?: string }): Observable<any[]> {
     let params = new HttpParams();
     if (filters) {
@@ -37,13 +32,7 @@ export class ProductService {
     return this.http.get<any[]>(this.apiUrl, { params });
   }
 
-  // Fetches all categories.
   getCategories(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/categories`);
-  }
-
-  // Fetches products for a specific category
-  getProductsByCategory(categoryId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/category/${categoryId}`);
   }
 }

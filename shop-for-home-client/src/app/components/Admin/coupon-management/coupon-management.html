@@ -1,0 +1,66 @@
+<!-- Main component layout -->
+<div class="container">
+  <div class="header">
+    <h2>Coupon Management</h2>
+    <div>
+      <button class="btn btn-secondary" (click)="openAssignModal(coupons[0])">Assign Coupon</button>
+      <button class="btn btn-primary" (click)="openCouponModal()">Create New Coupon</button>
+    </div>
+  </div>
+  <!-- Table to display coupons -->
+  <table class="data-table">
+    <thead><tr><th>Code</th><th>Discount</th><th>Expires On</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let coupon of coupons">
+        <td>{{ coupon.code }}</td>
+        <td>{{ coupon.discountAmount | currency }}</td>
+        <td>{{ coupon.expiryDate | date:'shortDate' }}</td>
+        <td>{{ coupon.isActive ? 'Active' : 'Inactive' }}</td>
+        <td class="actions"><button class="btn btn-secondary" (click)="openAssignModal(coupon)">Assign</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Create Coupon Modal -->
+<div class="modal-overlay" *ngIf="showCouponModal">
+  <div class="modal-content">
+    <h3>Create Coupon</h3>
+    <form [formGroup]="couponForm" (ngSubmit)="onCouponFormSubmit()">
+      <!-- Form fields for code, discountAmount, expiryDate -->
+      <div class="form-group"><input formControlName="code" placeholder="Coupon Code"></div>
+      <div class="form-group"><input type="number" formControlName="discountAmount" placeholder="Discount Amount"></div>
+      <div class="form-group"><input type="date" formControlName="expiryDate"></div>
+      <div class="form-group"><label><input type="checkbox" formControlName="isActive"> Active</label></div>
+      <div class="modal-footer">
+        <button type="button" (click)="closeCouponModal()">Cancel</button>
+        <button type="submit" [disabled]="couponForm.invalid">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Assign Coupon Modal -->
+<div class="modal-overlay" *ngIf="showAssignModal">
+  <div class="modal-content">
+    <h3>Assign Coupon to User</h3>
+    <form [formGroup]="assignForm" (ngSubmit)="onAssignFormSubmit()">
+      <div class="form-group">
+        <label>Coupon</label>
+        <select formControlName="couponId">
+          <option *ngFor="let c of coupons" [ngValue]="c.id">{{ c.code }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>User</label>
+        <select formControlName="userId">
+          <option *ngFor="let u of users" [ngValue]="u.id">{{ u.email }}</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" (click)="closeAssignModal()">Cancel</button>
+        <button type="submit" [disabled]="assignForm.invalid">Assign</button>
+      </div>
+    </form>
+  </div>
+</div>

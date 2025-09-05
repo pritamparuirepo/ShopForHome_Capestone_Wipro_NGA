@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>My Coupons</h2>
+  <div *ngIf="(myCoupons$ | async) as coupons; else loading">
+    <div *ngIf="coupons.length > 0; else noCoupons" class="coupon-grid">
+      <div *ngFor="let coupon of coupons" class="coupon-card">
+        <h3>{{ coupon.code }}</h3>
+        <p>Get a <strong>{{ coupon.discountAmount | currency }}</strong> discount!</p>
+        <p>Expires on: {{ coupon.expiryDate | date:'longDate' }}</p>
+      </div>
+    </div>
+  </div>
+  <ng-template #loading><p>Loading your coupons...</p></ng-template>
+  <ng-template #noCoupons><p>You don't have any active coupons right now.</p></ng-template>
+</div>

@@ -2,8 +2,8 @@ export interface User {
   id: string;
   userName: string;
   email: string;
-  roles: string[];
-  // Optional properties for the form
+  roles: string[]; 
   password?: string;
-  role?: string; 
+  role?: string;
 }
+

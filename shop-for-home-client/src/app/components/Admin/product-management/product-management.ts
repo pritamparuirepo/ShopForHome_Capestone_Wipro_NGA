@@ -23,6 +23,12 @@ export class ProductManagementComponent implements OnInit {
   productForm: FormGroup;
   currentProductId: number | null = null;
 
+  // --- START: State for Bulk Upload ---
+  selectedFile: File | null = null;
+  uploadMessage = '';
+  isUploading = false;
+  // --- END: State for Bulk Upload ---
+
   constructor(
     private adminService: AdminService,
     private fb: FormBuilder
@@ -123,6 +129,40 @@ export class ProductManagementComponent implements OnInit {
       });
     }
   }
+  
+  // --- START: Methods for Bulk Upload ---
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+      this.uploadMessage = ''; // Clear previous messages
+    }
+  }
+
+  onUpload(): void {
+    if (!this.selectedFile) {
+      this.uploadMessage = 'Please select a file to upload.';
+      return;
+    }
+
+    this.isUploading = true;
+    this.uploadMessage = '';
+
+    this.adminService.uploadProductsCsv(this.selectedFile).subscribe({
+      next: (response: any) => {
+        this.isUploading = false;
+        this.uploadMessage = response.message || 'Upload successful!';
+        this.selectedFile = null; // Reset file input
+        this.loadProducts(); // Refresh the product list
+      },
+      error: (err) => {
+        this.isUploading = false;
+        this.uploadMessage = 'Upload failed. Please check the file and try again.';
+        console.error(err);
+      }
+    });
+  }
+  // --- END: Methods for Bulk Upload ---
   
   private handleError(message: string, error: any): void {
     this.errorMessage = message;

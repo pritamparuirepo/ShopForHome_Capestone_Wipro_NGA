@@ -1,0 +1,7 @@
+<div class="container success-container">
+  <div class="success-icon">&#10004;</div>
+  <h2>Thank You For Your Order!</h2>
+  <p>Your order has been placed successfully.</p>
+  <p *ngIf="orderId">Your Order ID is: <strong>{{ orderId }}</strong></p>
+  <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+</div>

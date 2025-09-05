@@ -26,11 +26,11 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     // If the user is logged in on initial load, fetch the cart count.
     if (this.isLoggedIn) {
-      this.cartService.updateCartCount();
+      this.cartService.cartItemCount$;
     }
   }
 
-  // Use a getter to check the current login state from the service.
+  //  to check the current login state from the service.
   // This is reactive and works well with *ngIf in the template.
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();

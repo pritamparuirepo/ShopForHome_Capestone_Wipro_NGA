@@ -10,5 +10,5 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrls: ['./admin-dashboard.css']
 })
 export class AdminDashboard {
-  // Logic for the dashboard can go here if needed
+  
 }

@@ -11,7 +11,12 @@ namespace ShopForHome.Api.Data
         public DbSet<Product> Products { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Cart> Carts { get; set; }
-
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<Wishlist> UserFavorites { get; set; }
+        
+        public DbSet<Coupon> Coupons { get; set; }
+        public DbSet<UserCoupon> UserCoupons { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

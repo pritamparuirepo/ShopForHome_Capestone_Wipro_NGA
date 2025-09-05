@@ -3,6 +3,7 @@ import { ProductListComponent } from './components/product-list/product-list';
 import { CartComponent } from './components/cart/cart';
 import { LoginComponent } from './components/login/login';
 import { RegisterComponent } from './components/register/register';
+import { WishlistComponent } from './components/wishlist/wishlist';
 
 // --- START: Import Admin Components ---
 import { AdminDashboard } from './components/Admin/admin-dashboard/admin-dashboard';
@@ -12,7 +13,9 @@ import { ProductManagementComponent } from './components/Admin/product-managemen
 
 // --- START: Import Guards ---
 import { authGuard } from './guards/auth-guard';
-
+import { SalesReportsComponent } from './components/Admin/sales-report/sales-report';
+import { StockManagementComponent } from './components/Admin/stock-manage/stock-manage';
+import { OrderSuccessComponent } from './components/order-page/order-page';
 // --- END: Import Guards ---
 
 
@@ -24,10 +27,10 @@ export const appRoutes: Routes = [
   
   // --- User-Only Routes ---
   { path: 'cart', component: CartComponent, canActivate: [authGuard] },
+   { path: 'wishlist', component: WishlistComponent, canActivate: [authGuard] },
+   {path:'order-success/:id', component:OrderSuccessComponent , canActivate: [authGuard]},
 
   // --- START: Admin Nested Routes ---
-  // This is the parent route for the entire admin section.
-  // It's protected by both the authGuard and the adminGuard.
   {
     path: 'admin',
     component: AdminDashboard,
@@ -40,9 +43,10 @@ export const appRoutes: Routes = [
       // of the AdminDashboardComponent.
       { path: 'users', component: UserManagementComponent },
       { path: 'product', component:ProductManagementComponent },
-      
 
-      // { path: 'reports', component: SalesReportsComponent }, // Example for a future component
+      {path: 'Stock', component:StockManagementComponent},
+
+      { path: 'reports', component: SalesReportsComponent }, // Example for a future component
       // { path: 'coupons', component: CouponsComponent },     // Example for a future component
     ]
   },

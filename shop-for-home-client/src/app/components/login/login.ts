@@ -24,7 +24,7 @@ export class LoginComponent {
     this.errorMessage = ''; // Reset error message on new submission
     this.authService.login(this.credentials).subscribe({
       next: (response) => {
-        // The service now handles navigation automatically.
+        // The service handles navigation automatically.
         // On successful login, the user will be redirected based on their role.
         console.log('Login successful', response);
       },

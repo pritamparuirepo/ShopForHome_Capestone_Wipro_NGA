@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="header">
+    <h2>Sales Reports</h2>
+  </div>
+
+  <div class="report-form-container">
+    <form [formGroup]="reportForm" (ngSubmit)="onGenerateReport()">
+      <div class="form-group">
+        <label for="startDate">Start Date</label>
+        <input type="date" id="startDate" formControlName="startDate" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="endDate">End Date</label>
+        <input type="date" id="endDate" formControlName="endDate" class="form-control">
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="isLoading || reportForm.invalid">
+        {{ isLoading ? 'Generating...' : 'Generate Report' }}
+      </button>
+    </form>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-indicator">
+    <p>Generating report...</p>
+  </div>
+
+  <div *ngIf="reportData" class="report-results">
+    <h3>Report Summary ({{ reportForm.value.startDate }} to {{ reportForm.value.endDate }})</h3>
+    <div class="summary-cards">
+      <div class="card">
+        <h4>Total Sales</h4>
+        <p>{{ reportData.totalSales | currency }}</p>
+      </div>
+      <div class="card">
+        <h4>Total Orders</h4>
+        <p>{{ reportData.totalOrders }}</p>
+      </div>
+    </div>
+
+    <h4>Top 10 Selling Products</h4>
+    <table *ngIf="reportData.topSellingProducts.length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Product Name</th>
+          <th>Quantity Sold</th>
+          <th>Total Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of reportData.topSellingProducts">
+          <td>{{ product.productName }}</td>
+          <td>{{ product.quantitySold }}</td>
+          <td>{{ product.totalRevenue | currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="reportData.topSellingProducts.length === 0" class="empty-state">
+        <p>No products were sold in this period.</p>
+    </div>
+  </div>
+</div>
+
