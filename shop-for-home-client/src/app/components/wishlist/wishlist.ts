@@ -4,6 +4,7 @@ import { WishlistService, WishlistItem } from '../../services/wishlist';
 import { CartService } from '../../services/cart'; // Assuming you have this service
 import { Observable } from 'rxjs';
 import { RouterLink } from '@angular/router';
+import { ProductModel } from '../../model/product-model';
 
 @Component({
   selector: 'app-wishlist',

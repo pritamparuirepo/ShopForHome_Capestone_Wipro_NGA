@@ -8,9 +8,15 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
+// DTO to receive the coupon code from the frontend
+public class CreateOrderDto
+{
+    public string? CouponCode { get; set; }
+}
+
 [Route("api/[controller]")]
 [ApiController]
-[Authorize] // All logged-in users can create orders
+[Authorize]
 public class OrdersController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
@@ -22,13 +28,11 @@ public class OrdersController : ControllerBase
 
     private string GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    // POST: api/orders
     [HttpPost]
-    public async Task<IActionResult> CreateOrder()
+    public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto orderDto)
     {
         var userId = GetUserId();
         
-        // 1. Find all items in the user's cart
         var cartItems = await _context.Carts
             .Where(c => c.UserId == userId)
             .Include(c => c.Product)
@@ -39,32 +43,56 @@ public class OrdersController : ControllerBase
             return BadRequest(new { message = "Your cart is empty." });
         }
 
-        // 2. Create the main Order record
+        var subtotal = cartItems.Sum(item => item.Quantity * item.Product.Price);
+        var finalTotal = subtotal;
+        UserCoupon? appliedUserCoupon = null;
+
+        if (!string.IsNullOrEmpty(orderDto.CouponCode))
+        {
+            appliedUserCoupon = await _context.UserCoupons
+                .Include(uc => uc.Coupon)
+                .FirstOrDefaultAsync(uc => uc.UserId == userId &&
+                                      uc.Coupon.Code == orderDto.CouponCode &&
+                                      !uc.IsUsed &&
+                                      uc.Coupon.IsActive &&
+                                      uc.Coupon.ExpiryDate > DateTime.UtcNow);
+
+            if (appliedUserCoupon == null)
+            {
+                return BadRequest(new { message = "Invalid or expired coupon code." });
+            }
+
+            finalTotal = Math.Max(0, subtotal - appliedUserCoupon.Coupon.DiscountAmount);
+
+            // --- START: FIX ---
+            // Mark the coupon as used and explicitly tell the context to track this change.
+            // This ensures the update is saved to the database.
+            appliedUserCoupon.IsUsed = true;
+            _context.Entry(appliedUserCoupon).State = EntityState.Modified;
+            // --- END: FIX ---
+        }
+
         var order = new Order
         {
             UserId = userId,
             OrderDate = DateTime.UtcNow,
-            // Calculate the total price from the cart items
-            OrderTotal = cartItems.Sum(item => item.Quantity * item.Product.Price) 
+            OrderTotal = finalTotal
         };
 
         _context.Orders.Add(order);
-        // We need to save here to get an 'order.Id' for the order items
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(); // This save will now include the IsUsed update
 
-        // 3. Create OrderItem records for each item in the cart
         foreach (var cartItem in cartItems)
         {
-            var orderItem = new OrderItem
-            {
+            var orderItem = new OrderItem 
+            { 
                 OrderId = order.Id,
                 ProductId = cartItem.ProductId,
                 Quantity = cartItem.Quantity,
-                Price = cartItem.Product.Price // Lock in the price at the time of purchase
+                Price = cartItem.Product.Price
             };
             _context.OrderItems.Add(orderItem);
-
-            // 4. Decrease the stock quantity of the product
+            
             var product = cartItem.Product;
             if (product != null)
             {
@@ -72,13 +100,11 @@ public class OrdersController : ControllerBase
             }
         }
         
-        // 5. Clear the user's cart
         _context.Carts.RemoveRange(cartItems);
-
-        // 6. Save all changes to the database
+        // This final save commits the order items, stock changes, and cart removal.
         await _context.SaveChangesAsync();
 
-        // Return the newly created order's ID for redirection
         return Ok(new { orderId = order.Id });
     }
 }
+

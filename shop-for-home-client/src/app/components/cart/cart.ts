@@ -1,46 +1,84 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
-import { CartService } from '../../services/cart';
-import { Observable, tap } from 'rxjs';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { Observable, EMPTY, take } from 'rxjs';
+import { CartService , CartItem } from '../../services/cart';
 import { OrderService } from '../../services/order';
+import { CouponUser } from '../../services/coupon-user';
+import { Coupon } from '../../model/coupon';
 
 @Component({
-  selector: 'app-cart-detail',
+  selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, CurrencyPipe, RouterLink],
+  imports: [CommonModule, CurrencyPipe, RouterLink, FormsModule],
   templateUrl: './cart.html',
   styleUrls: ['./cart.css']
 })
 export class CartComponent implements OnInit {
-  cartItems$: Observable<any[]>;
+  cartItems$: Observable<CartItem[]> = EMPTY;
+  availableCoupons$: Observable<Coupon[]> = EMPTY;
+  isProcessing = false;
+  errorMessage = '';
+
+  // --- START: FIX ---
+  // The 'cartTotal' property is now correctly defined.
   cartTotal = 0;
+  // --- END: FIX ---
+
+  // State for coupon application
+  couponCodeInput = '';
+  appliedCoupon: Coupon | null = null;
+  discount = 0;
+  finalTotal = 0;
+  couponErrorMessage = '';
 
   constructor(
-    private cartService: CartService,
-    private orderService: OrderService
-  ) {
-    this.cartItems$ = this.cartService.getCartItems().pipe(
-      tap(items => this.calculateTotal(items))
-    );
+    public cartService: CartService,
+    private orderService: OrderService,
+    private couponService: CouponUser,
+    private router: Router
+  ) { }
+
+  ngOnInit(): void {
+    this.refreshCart();
+    this.refreshCoupons(); // Load coupons on initialization
   }
 
-  ngOnInit(): void {}
+  private refreshCart(): void {
+    this.cartItems$ = this.cartService.getCartItems();
+    this.cartItems$.pipe(take(1)).subscribe(items => this.calculateTotals(items));
+  }
+  
+  // --- START: New dedicated method to refresh coupons ---
+  private refreshCoupons(): void {
+    this.availableCoupons$ = this.couponService.getMyCoupons();
+  }
+  // --- END: New dedicated method ---
+  
+  private calculateTotals(items: CartItem[]): void {
+      this.cartTotal = this.cartService.getCartSubtotal(items);
+      if (this.appliedCoupon) {
+          this.discount = this.appliedCoupon.discountAmount;
+          this.finalTotal = Math.max(0, this.cartTotal - this.discount);
+      } else {
+          this.discount = 0;
+          this.finalTotal = this.cartTotal;
+      }
+  }
 
-  increaseQuantity(item: any): void {
+  increaseQuantity(item: CartItem): void {
     const newQuantity = item.quantity + 1;
     this.cartService.updateCartQuantity(item.productId, newQuantity).subscribe({
-      next: () => this.refreshCart(),
-      error: (err) => console.error('Failed to update quantity', err),
+      next: () => this.refreshCart()
     });
   }
 
-  decreaseQuantity(item: any): void {
+  decreaseQuantity(item: CartItem): void {
     const newQuantity = item.quantity - 1;
     if (newQuantity > 0) {
       this.cartService.updateCartQuantity(item.productId, newQuantity).subscribe({
-        next: () => this.refreshCart(),
-        error: (err) => console.error('Failed to update quantity', err),
+        next: () => this.refreshCart()
       });
     } else {
       this.removeFromCart(item.productId);
@@ -49,31 +87,44 @@ export class CartComponent implements OnInit {
 
   removeFromCart(productId: number): void {
     this.cartService.removeFromCart(productId).subscribe({
-      next: () => this.refreshCart(),
-      error: (err) => console.error('Failed to remove item', err),
+      next: () => this.refreshCart()
     });
   }
 
-  private calculateTotal(items: any[]): void {
-    this.cartTotal = items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
-  }
-
-  private refreshCart(): void {
-    this.cartItems$ = this.cartService.getCartItems().pipe(
-      tap(items => this.calculateTotal(items))
-    );
+  applyCoupon(): void {
+    this.couponErrorMessage = '';
+    this.availableCoupons$.pipe(take(1)).subscribe(coupons => {
+        const foundCoupon = coupons.find(c => c.code.toLowerCase() === this.couponCodeInput.toLowerCase());
+        if (foundCoupon) {
+            this.appliedCoupon = foundCoupon;
+            this.cartItems$.pipe(take(1)).subscribe(items => this.calculateTotals(items));
+        } else {
+            this.couponErrorMessage = 'Invalid or unavailable coupon code.';
+            this.appliedCoupon = null;
+            this.cartItems$.pipe(take(1)).subscribe(items => this.calculateTotals(items));
+        }
+    });
   }
 
   proceedToCheckout(): void {
-    this.orderService.createOrder().subscribe({
+    this.isProcessing = true;
+    this.errorMessage = '';
+    const couponCode = this.appliedCoupon ? this.appliedCoupon.code : undefined;
+
+    this.orderService.createOrder(couponCode).subscribe({
       next: (response) => {
-        alert(`Order ${response.orderId} created successfully!`);
-        this.cartService.clearCart().subscribe();
+        this.isProcessing = false;
+        this.refreshCart();
+        this.refreshCoupons(); // <-- This ensures the used coupon disappears
+        this.router.navigate(['/order-success', response.orderId]);
       },
       error: (err) => {
-        console.error('Checkout failed', err);
-        alert('Checkout failed. Please try again.');
+        this.isProcessing = false;
+        this.errorMessage = err.error?.message || 'Checkout failed.';
+        this.appliedCoupon = null;
+        this.cartItems$.pipe(take(1)).subscribe(items => this.calculateTotals(items));
       }
     });
   }
 }
+

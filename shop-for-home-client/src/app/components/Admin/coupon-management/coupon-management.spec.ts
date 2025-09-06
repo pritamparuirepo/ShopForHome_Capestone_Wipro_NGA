@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CouponManagement } from './coupon-management';
+import { CouponManagementComponent} from './coupon-management';
 
 describe('CouponManagement', () => {
-  let component: CouponManagement;
-  let fixture: ComponentFixture<CouponManagement>;
+  let component: CouponManagementComponent;
+  let fixture: ComponentFixture<CouponManagementComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CouponManagement]
+      imports: [CouponManagementComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CouponManagement);
+    fixture = TestBed.createComponent(CouponManagementComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

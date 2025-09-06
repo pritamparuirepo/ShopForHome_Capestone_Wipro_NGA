@@ -1,0 +1,9 @@
+.container { padding: 2rem; max-width: 1200px; margin: auto; }
+.coupon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.coupon-card { border: 1px dashed #007bff; border-radius: 8px; overflow: hidden; }
+.coupon-header { background-color: #007bff; color: white; padding: 1rem; text-align: center; }
+.coupon-header h3 { margin: 0; font-size: 1.5rem; }
+.coupon-body { padding: 1.5rem; text-align: center; }
+.discount { font-size: 2rem; font-weight: bold; margin: 0 0 1rem 0; color: #333; }
+.expiry { color: #666; }
+.message { text-align: center; padding: 2rem; }

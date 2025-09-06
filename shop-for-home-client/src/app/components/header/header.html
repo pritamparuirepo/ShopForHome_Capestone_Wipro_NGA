@@ -8,11 +8,9 @@
 <li>
 <a href="/" class="hover:underline">Home</a>
 </li>
-
+<li *ngIf="isLoggedIn"><a routerLink="/my-coupons">My Coupons</a></li>
   <!-- Products and Cart are only visible when the user is logged in -->
-  <li *ngIf="isLoggedIn">
-    <a href="/products" class="hover:underline">Products</a>
-  </li>
+  
   <li *ngIf="isLoggedIn" class="relative">
     <a href="/cart" class="hover:underline">Cart
       <span class="absolute top-0 right-0 -mt-2 -mr-4 bg-red-500 rounded-full w-5 h-5 flex items-center justify-center text-xs text-white">

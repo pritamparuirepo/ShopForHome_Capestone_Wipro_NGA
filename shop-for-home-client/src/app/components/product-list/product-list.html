@@ -29,20 +29,10 @@
 <p class="product-category">{{ product.category?.name || 'Uncategorized' }}</p>
 <div class="product-actions">
 <p class="product-price">{{ product.price | currency:'USD' }}</p>
-<button class="wishlist-btn" (click)="toggleWishlist(product.id)">
-<i class="fa-heart" [ngClass]="{'fa-solid': isProductInWishlist(product.id), 'fa-regular': !isProductInWishlist(product.id)}"></i>
-</button>
 </div>
 <button class="add-to-cart-btn" (click)="addToCart(product)">Add to Cart</button>
-<button _ngcontent-ng-c3411335562="" class="wishlist-btn-bottom" style="
-    padding: 10px;
-    margin-top: 20px;
-    color: white;
-    background-color: seagreen;
-    border: 0px;
-"><i _ngcontent-ng-c3411335562="" class="fa-heart fa-regular"></i>
-Save to Wishlist
-</button>
+
+<button class="wishlist-btn" (click)="toggleWishlist(product.id)" >Wishlist</button>
 
 </div>
 </div>

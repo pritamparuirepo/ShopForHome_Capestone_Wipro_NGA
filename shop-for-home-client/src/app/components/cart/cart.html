@@ -6,7 +6,7 @@
 <a routerLink="/products" class="btn-shop">Continue Shopping</a>
 </div>
 
-<div *ngIf="items.length > 0">
+<div *ngIf="items.length > 0" class="content-box">
   <table class="cart-table">
     <thead>
       <tr>
@@ -49,8 +49,21 @@
   <div class="cart-summary">
     <h3>Total: {{ cartTotal | currency:'USD' }}</h3>
     <button class="btn-checkout" (click)="proceedToCheckout()">Proceed to Checkout</button>
+     <div class="coupon-apply-section">
+        <input type="text" placeholder="Enter coupon code" [(ngModel)]="couponCodeInput" (keyup.enter)="applyCoupon()">
+        <button class="btn btn-secondary" (click)="applyCoupon()">Apply</button>
+      </div>
+      <div *ngIf="couponErrorMessage" class="error-message coupon-error">{{ couponErrorMessage }}</div>
+
+      <!-- Discount Display -->
+      <div *ngIf="discount > 0" class="summary-row discount-row">
+        <span>Discount ({{ appliedCoupon?.code }})</span>
+        <span>- {{ discount | currency }}</span>
+      </div>
+
   </div>
 </div>
+
 
 </div>
 </div>

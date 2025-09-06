@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import { Router, Routes } from '@angular/router';
 import { ProductListComponent } from './components/product-list/product-list';
 import { CartComponent } from './components/cart/cart';
 import { LoginComponent } from './components/login/login';
@@ -18,17 +18,23 @@ import { StockManagementComponent } from './components/Admin/stock-manage/stock-
 import { OrderSuccessComponent } from './components/order-page/order-page';
 // --- END: Import Guards ---
 
+import { Footer } from './components/footer/footer';
+import { MyCouponsComponent } from './components/coupons-my/coupons-my';
+import { CouponManagementComponent } from './components/Admin/coupon-management/coupon-management';
 
 export const appRoutes: Routes = [
   // --- Public Routes ---
   { path: 'products', component: ProductListComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  
+  { path: 'footer', component: Footer },
+
   // --- User-Only Routes ---
   { path: 'cart', component: CartComponent, canActivate: [authGuard] },
    { path: 'wishlist', component: WishlistComponent, canActivate: [authGuard] },
    {path:'order-success/:id', component:OrderSuccessComponent , canActivate: [authGuard]},
+  { path: 'my-coupons', component: MyCouponsComponent },
+
 
   // --- START: Admin Nested Routes ---
   {
@@ -47,7 +53,9 @@ export const appRoutes: Routes = [
       {path: 'Stock', component:StockManagementComponent},
 
       { path: 'reports', component: SalesReportsComponent }, // Example for a future component
-      // { path: 'coupons', component: CouponsComponent },     // Example for a future component
+
+      { path: 'coupon', component: CouponManagementComponent }// Example for a future component
+            // Example for a future component
     ]
   },
   // --- END: Admin Nested Routes ---
