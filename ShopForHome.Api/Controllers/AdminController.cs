@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -19,15 +21,18 @@ public class AdminController : ControllerBase
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
     private readonly ApplicationDbContext _context;
+    private readonly IWebHostEnvironment _hostEnvironment; // Injected for file path access
 
     public AdminController(
         UserManager<ApplicationUser> userManager,
         RoleManager<IdentityRole> roleManager,
-        ApplicationDbContext context)
+        ApplicationDbContext context,
+        IWebHostEnvironment hostEnvironment) // Added environment to constructor
     {
         _userManager = userManager;
         _roleManager = roleManager;
         _context = context;
+        _hostEnvironment = hostEnvironment; // Assigned for use in the controller
     }
 
     // --- USER MANAGEMENT ---
@@ -100,6 +105,7 @@ public class AdminController : ControllerBase
         return result.Succeeded ? NoContent() : BadRequest(result.Errors);
     }
 
+
     // --- PRODUCT MANAGEMENT ---
 
     [HttpGet("products")]
@@ -117,18 +123,25 @@ public class AdminController : ControllerBase
         return Ok(product);
     }
 
+    // This endpoint now accepts multipart/form-data to handle file uploads.
     [HttpPost("products")]
-    public async Task<IActionResult> CreateProduct([FromBody] ProductDto productDto)
+    public async Task<IActionResult> CreateProduct([FromForm] ProductDto productDto)
     {
         var product = new Product
         {
             Name = productDto.Name,
             Description = productDto.Description,
             Price = productDto.Price,
-            ImageUrl = productDto.ImageUrl,
             CategoryId = productDto.CategoryId,
             StockQuantity = productDto.StockQuantity
         };
+
+        // If an image file is included, save it and store the path.
+        if (productDto.ImageFile != null)
+        {
+            product.ImageUrl = await SaveImage(productDto.ImageFile);
+        }
+
         _context.Products.Add(product);
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
@@ -137,6 +150,7 @@ public class AdminController : ControllerBase
     [HttpPost("products/upload-csv")]
     public async Task<IActionResult> UploadProductsCsv(IFormFile file)
     {
+        // .
         if (file == null || file.Length == 0) return BadRequest("Please upload a valid CSV file.");
         var productsToAdd = new List<Product>();
         using (var reader = new StreamReader(file.OpenReadStream()))
@@ -165,17 +179,31 @@ public class AdminController : ControllerBase
         return Ok(new { message = $"{productsToAdd.Count} products uploaded successfully." });
     }
 
+    // This endpoint now accepts multipart/form-data to handle file uploads.
     [HttpPut("products/{id}")]
-    public async Task<IActionResult> UpdateProduct(int id, [FromBody] ProductDto productDto)
+    public async Task<IActionResult> UpdateProduct(int id, [FromForm] ProductDto productDto)
     {
         var product = await _context.Products.FindAsync(id);
         if (product == null) return NotFound();
+
         product.Name = productDto.Name;
         product.Description = productDto.Description;
         product.Price = productDto.Price;
-        product.ImageUrl = productDto.ImageUrl;
         product.CategoryId = productDto.CategoryId;
         product.StockQuantity = productDto.StockQuantity;
+
+        // If a new image file is provided, delete the old one and save the new one.
+        if (productDto.ImageFile != null)
+        {
+            if (!string.IsNullOrEmpty(product.ImageUrl))
+            {
+                var imagePath = Path.Combine(_hostEnvironment.WebRootPath, product.ImageUrl.TrimStart('/'));
+                if (System.IO.File.Exists(imagePath))
+                    System.IO.File.Delete(imagePath);
+            }
+            product.ImageUrl = await SaveImage(productDto.ImageFile);
+        }
+
         await _context.SaveChangesAsync();
         return NoContent();
     }
@@ -185,6 +213,15 @@ public class AdminController : ControllerBase
     {
         var product = await _context.Products.FindAsync(id);
         if (product == null) return NotFound();
+
+        // delete the image file from the server when deleting the product.
+        if (!string.IsNullOrEmpty(product.ImageUrl))
+        {
+            var imagePath = Path.Combine(_hostEnvironment.WebRootPath, product.ImageUrl.TrimStart('/'));
+            if (System.IO.File.Exists(imagePath))
+                System.IO.File.Delete(imagePath);
+        }
+
         _context.Products.Remove(product);
         await _context.SaveChangesAsync();
         return NoContent();
@@ -196,14 +233,13 @@ public class AdminController : ControllerBase
         return Ok(await _context.Categories.ToListAsync());
     }
 
-    // --- COUPON MANAGEMENT ---
-
+    // --- COUPON MANAGEMENT 
     [HttpGet("coupons")]
     public async Task<IActionResult> GetCoupons()
     {
         return Ok(await _context.Coupons.ToListAsync());
     }
-
+    
     [HttpPost("coupons")]
     public async Task<IActionResult> CreateCoupon([FromBody] CouponDto couponDto)
     {
@@ -217,7 +253,7 @@ public class AdminController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok(coupon);
     }
-
+    
     [HttpPost("coupons/assign")]
     public async Task<IActionResult> AssignCouponToUser([FromBody] AssignCouponDto assignDto)
     {
@@ -229,9 +265,35 @@ public class AdminController : ControllerBase
         await _context.SaveChangesAsync();
         return Ok(new { message = "Coupon assigned successfully." });
     }
+
+    // --- HELPER METHODS ---
+
+    
+    [NonAction]
+    public async Task<string> SaveImage(IFormFile imageFile)
+    {
+        string imageName = new String(Path.GetFileNameWithoutExtension(imageFile.FileName).Take(10).ToArray()).Replace(' ', '-');
+        imageName = imageName + DateTime.Now.ToString("yymmssfff") + Path.GetExtension(imageFile.FileName);
+        
+        var imagesFolderPath = Path.Combine(_hostEnvironment.WebRootPath, "images");
+
+        if (!Directory.Exists(imagesFolderPath))
+        {
+            Directory.CreateDirectory(imagesFolderPath);
+        }
+
+        var imagePath = Path.Combine(imagesFolderPath, imageName);
+        
+        using (var fileStream = new FileStream(imagePath, FileMode.Create))
+        {
+            await imageFile.CopyToAsync(fileStream);
+        }
+        
+        return "/images/" + imageName;
+    }
 }
 
-// --- DTOs (Data Transfer Objects) ---
+// --- DTOs (Data Transfer Objects) 
 
 public class UserForAdminDto
 {
@@ -240,14 +302,16 @@ public class UserForAdminDto
     public string Role { get; set; } = string.Empty;
 }
 
+// This DTO has been updated to accept an IFormFile for the image.
 public class ProductDto
 {
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public decimal Price { get; set; }
-    public string ImageUrl { get; set; } = string.Empty;
+    public IFormFile? ImageFile { get; set; } // Property to receive the uploaded file.
     public int CategoryId { get; set; }
     public int StockQuantity { get; set; }
+    
 }
 
 public class CouponDto

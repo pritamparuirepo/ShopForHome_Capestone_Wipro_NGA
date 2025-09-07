@@ -22,7 +22,7 @@
 <div *ngIf="!isLoading" class="product-grid">
 <div *ngFor="let product of products" class="product-card">
 <div class="product-image-container">
-<img [src]="product.imageUrl || 'https://placehold.co/400x400?text=No+Image'" alt="{{ product.name }}">
+<div class="imgviewr"><img [src]="resolveImageUrl(product.imageUrl)" alt="{{ product.name }}"></div>
 </div>
 <div class="product-info">
 <h3 class="product-name">{{ product.name }}</h3>

@@ -21,12 +21,9 @@ export class CartComponent implements OnInit {
   isProcessing = false;
   errorMessage = '';
 
-  // --- START: FIX ---
-  // The 'cartTotal' property is now correctly defined.
+  
   cartTotal = 0;
-  // --- END: FIX ---
-
-  // State for coupon application
+  
   couponCodeInput = '';
   appliedCoupon: Coupon | null = null;
   discount = 0;
@@ -50,11 +47,11 @@ export class CartComponent implements OnInit {
     this.cartItems$.pipe(take(1)).subscribe(items => this.calculateTotals(items));
   }
   
-  // --- START: New dedicated method to refresh coupons ---
+  // --- New dedicated method to refresh coupons ---
   private refreshCoupons(): void {
     this.availableCoupons$ = this.couponService.getMyCoupons();
   }
-  // --- END: New dedicated method ---
+  // -- New dedicated method ---
   
   private calculateTotals(items: CartItem[]): void {
       this.cartTotal = this.cartService.getCartSubtotal(items);
@@ -106,6 +103,14 @@ export class CartComponent implements OnInit {
     });
   }
 
+  resolveImageUrl(imageUrl: string): string {
+    if (imageUrl && (imageUrl.startsWith('http://') || imageUrl.startsWith('https://'))) {
+      // If it's already a full web URL, return it as is.
+      return imageUrl;
+    }
+    // Otherwise, prepend the backend server's address.
+    return `http://localhost:5201${imageUrl}`;
+  }
   proceedToCheckout(): void {
     this.isProcessing = true;
     this.errorMessage = '';

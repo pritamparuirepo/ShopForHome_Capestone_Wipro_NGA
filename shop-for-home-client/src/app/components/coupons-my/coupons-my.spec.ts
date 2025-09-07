@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CouponsMy } from './coupons-my';
+import { MyCouponsComponent } from './coupons-my';
 
 describe('CouponsMy', () => {
-  let component: CouponsMy;
-  let fixture: ComponentFixture<CouponsMy>;
+  let component: MyCouponsComponent;
+  let fixture: ComponentFixture<MyCouponsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CouponsMy]
+      imports: [MyCouponsComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CouponsMy);
+    fixture = TestBed.createComponent(MyCouponsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

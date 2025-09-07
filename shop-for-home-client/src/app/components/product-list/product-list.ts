@@ -96,6 +96,15 @@ export class ProductListComponent implements OnInit {
     });
   }
 
+  resolveImageUrl(imageUrl: string): string {
+    if (imageUrl && (imageUrl.startsWith('http://') || imageUrl.startsWith('https://'))) {
+      // If it's already a full web URL, return it as is.
+      return imageUrl;
+    }
+    // Otherwise, prepend the backend server's address.
+    return `http://localhost:5201${imageUrl}`;
+  }
+
   addToCart(product: any): void {
     this.cartService.addToCart(product.id, 1).subscribe({
       next: () => {

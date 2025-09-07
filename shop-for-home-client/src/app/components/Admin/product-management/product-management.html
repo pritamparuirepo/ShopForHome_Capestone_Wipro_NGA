@@ -3,13 +3,13 @@
     <h2>Product Management</h2>
     <button class="btn btn-primary" (click)="openProductModal()">Add New Product</button>
   </div>
-
-  <!-- START: Bulk Upload Section -->
+  
+  <!-- Bulk Upload Section -->
   <div class="upload-section">
     <h3>Bulk Upload Products</h3>
-    <p>Upload a CSV file with the columns: Name, Description, Price, ImageUrl, CategoryId</p>
+    <p>Upload a CSV file with columns: Name, Description, Price, ImageUrl, CategoryId, StockQuantity</p>
     <div class="upload-form">
-      <input type="file" (change)="onFileSelected($event)" accept=".csv">
+      <input type="file" id="csv-upload-input" (change)="onFileSelected($event)" accept=".csv">
       <button class="btn btn-secondary" (click)="onUpload()" [disabled]="!selectedFile || isUploading">
         {{ isUploading ? 'Uploading...' : 'Upload CSV' }}
       </button>
@@ -18,33 +18,35 @@
       <p>{{ uploadMessage }}</p>
     </div>
   </div>
-  <!-- END: Bulk Upload Section -->
 
-  <hr> <!-- Visual separator -->
+  <hr>
 
-  <div *ngIf="isLoading" class="loading-indicator">
-    <p>Loading products...</p>
-  </div>
-  
-  <div *ngIf="errorMessage" class="error-message">
-    <p>{{ errorMessage }}</p>
-  </div>
-
+  <!-- Product Table -->
   <table *ngIf="!isLoading && products.length > 0" class="data-table">
     <thead>
       <tr>
+        <th>Image</th>
         <th>Name</th>
         <th>Category</th>
         <th>Price</th>
+        <th>Stock</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let product of products">
+        <td>
+          <!-- 
+            *** FIX IS HERE ***
+            Added class="table-img" to the image tag. This will apply the
+            uniform sizing from your CSS file.
+          -->
+          <img [src]="resolveImageUrl(product.imageUrl)" alt="{{ product.name }}" class="table-img">
+        </td>
         <td>{{ product.name }}</td>
-        <td>{{ product.category?.name || 'N/A' }}</td>
+        <td>{{ getCategoryName(product.categoryId) }}</td>
         <td>{{ product.price | currency }}</td>
-        <td>{{ product.description }}</td>
+        <td>{{ product.stockQuantity }}</td>
         <td class="actions">
           <button class="btn btn-secondary" (click)="openProductModal(product)">Edit</button>
           <button class="btn btn-danger" (click)="deleteProduct(product.id)">Delete</button>
@@ -53,55 +55,45 @@
     </tbody>
   </table>
 
-  <div *ngIf="!isLoading && products.length === 0 && !errorMessage" class="empty-state">
-    <p>No products found. Add one to get started!</p>
-  </div>
+  <div *ngIf="isLoading" class="loading-indicator"><p>Loading products...</p></div>
+  <div *ngIf="!isLoading && products.length === 0" class="empty-state"><p>No products found.</p></div>
+</div>
 
-  <!-- Create/Edit Product Modal -->
-  <div class="modal-overlay" *ngIf="showProductModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>{{ isEditMode ? 'Edit Product' : 'Create New Product' }}</h3>
-        <button class="close-btn" (click)="closeProductModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <form [formGroup]="productForm" (ngSubmit)="onProductFormSubmit()">
-          <div class="form-group">
-            <label for="name">Product Name</label>
-            <input type="text" id="name" formControlName="name" class="form-control">
+<!-- Create/Edit Product Modal -->
+<div class="modal-overlay" *ngIf="showProductModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ isEditMode ? 'Edit Product' : 'Create New Product' }}</h3>
+      <button class="close-btn" (click)="closeProductModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="productForm" (ngSubmit)="onProductFormSubmit()">
+        <!-- Existing Form Fields -->
+        <div class="form-group"><label>Product Name</label><input formControlName="name"></div>
+        <div class="form-group"><label>Description</label><textarea formControlName="description"></textarea></div>
+        <div class="form-group"><label>Price</label><input type="number" formControlName="price"></div>
+        <div class="form-group"><label>Category</label><select formControlName="categoryId"><option [ngValue]="null" disabled>Select...</option><option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option></select></div>
+        
+        <div class="form-group">
+          <label for="stockQuantity">Stock Quantity</label>
+          <input type="number" id="stockQuantity" formControlName="stockQuantity" class="form-control">
+          <div *ngIf="productForm.get('stockQuantity')?.invalid && productForm.get('stockQuantity')?.touched" class="invalid-feedback">
+            Stock must be 0 or a positive number.
           </div>
+        </div>
+        
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" (change)="onImageFileSelected($event)" accept="image/png, image/jpeg">
+        </div>
+        <div *ngIf="imagePreview" class="image-preview"><img [src]="imagePreview" alt="Image Preview"></div>
 
-          <div class="form-group">
-            <label for="description">Description</label>
-            <textarea id="description" formControlName="description" class="form-control"></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="price">Price</label>
-            <input type="number" id="price" formControlName="price" class="form-control">
-          </div>
-
-          <div class="form-group">
-            <label for="imageUrl">Image URL</label>
-            <input type="text" id="imageUrl" formControlName="imageUrl" class="form-control">
-          </div>
-          
-          <div class="form-group">
-            <label for="categoryId">Category</label>
-            <select id="categoryId" formControlName="categoryId" class="form-control">
-              <option [ngValue]="null" disabled>Select a category</option>
-              <option *ngFor="let category of categories" [ngValue]="category.id">
-                {{ category.name }}
-              </option>
-            </select>
-          </div>
-          
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" (click)="closeProductModal()">Cancel</button>
-            <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Save Product</button>
-          </div>
-        </form>
-      </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeProductModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Save Product</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

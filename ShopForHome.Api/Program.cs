@@ -53,13 +53,13 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// --- START: Configure Controllers with JSON Options ---
+// --- Configure Controllers with JSON Options ---
 // This is the critical fix. It tells the JSON serializer to ignore object cycles.
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
 });
-// --- END: Configure Controllers with JSON Options ---
+// --- Configure Controllers with JSON Options ---
 
 
 builder.Services.AddEndpointsApiExplorer();
@@ -73,7 +73,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseStaticFiles();
 app.UseHttpsRedirection();
 app.UseCors(MyAllowSpecificOrigins);
 app.UseAuthentication();

@@ -1,16 +1,9 @@
-/* --- Main Cart Layout --- */
+/* --- Main Layout & Typography --- */
 .cart-container {
   max-width: 1200px;
   margin: 2rem auto;
-  padding: 2rem;
+  padding: 1rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  
-  /* --- START: FIX for Layout using Flexbox --- */
-  display: flex;
-  flex-wrap: wrap; /* Allows the h2 to take full width and content to wrap below */
-  gap: 2rem; 
-  align-items: flex-start;
-  /* --- END: FIX --- */
 }
 
 .cart-container h2 {
@@ -18,17 +11,20 @@
   margin-bottom: 1.5rem;
   border-bottom: 1px solid #e0e0e0;
   padding-bottom: 1rem;
-  /* Make the title span the full width of the flex container */
-  width: 100%; 
 }
 
-/* --- Cart Table Styles --- */
+/* --- Responsive Grid Layout --- */
+.content-box {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* 2/3 for the table, 1/3 for the summary */
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* --- Cart Table Styling --- */
 .cart-table {
   width: 100%;
   border-collapse: collapse;
-  /* --- Flexbox Item Sizing --- */
-  flex: 2; /* This makes the table take up 2/3 of the available space */
-  min-width: 300px; /* Prevents the table from getting too squished */
 }
 
 .cart-table th, .cart-table td {
@@ -85,17 +81,12 @@
 
 /* --- Cart Summary & Checkout --- */
 .cart-summary {
-  width: 100%;
   background-color: #f8f9fa;
   padding: 1.5rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  /* --- Flexbox Item Sizing --- */
-  flex: 1; /* This makes the summary take up 1/3 of the available space */
-  min-width: 280px; /* Prevents the summary from getting too squished */
-  /* Add sticky positioning for a better user experience on long cart lists */
-  position: sticky;
-  top: 2rem;
+  position: sticky; /* Makes the summary stick while scrolling */
+  top: 20px;
 }
 
 .cart-summary h3 {
@@ -104,15 +95,11 @@
   margin-bottom: 1rem;
 }
 
-.content-box{
-    display: flex;
-    gap: 50px;
-}
 .btn-checkout {
   width: 100%;
   padding: 0.75rem;
   font-size: 1.1rem;
-  background-color: #28a745; /* Green for checkout */
+  background-color: #28a745;
   color: white;
   border: none;
   border-radius: 4px;
@@ -156,8 +143,6 @@
   padding: 4rem 2rem;
   background-color: #f8f9fa;
   border-radius: 8px;
-  /* Make sure these states take up the full width */
-  width: 100%; 
 }
 .btn-shop {
   background-color: #007bff;
@@ -169,18 +154,29 @@
   margin-top: 1rem;
 }
 
-/* --- START: Responsive styles for mobile --- */
+/* --- Media Query for Responsiveness --- */
 @media (max-width: 992px) {
-  .cart-container {
-    /* Flexbox will automatically wrap the items into a single column
-       because of the flex-wrap: wrap and the min-width on the children.
-       No changes are needed to the container itself. */
+  .content-box {
+    grid-template-columns: 1fr; /* Stack table and summary vertically */
   }
 
   .cart-summary {
-    position: static; /* Remove sticky positioning on mobile */
-    margin-top: 2rem;
+    position: static; /* Remove sticky positioning on smaller screens */
+    width: 100%;
   }
 }
-/* --- END: Responsive styles --- */
+
+@media (max-width: 600px) {
+  .product-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .product-info img {
+    width: 60px;
+    height: 60px;
+  }
+  .cart-table th, .cart-table td {
+    padding: 0.5rem;
+  }
+}
 

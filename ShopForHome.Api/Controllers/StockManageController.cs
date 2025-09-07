@@ -26,7 +26,6 @@ public class StockManagementController : ControllerBase
             .Select(p => new {
                 p.Id,
                 p.Name,
-                // FIX: Explicitly name the category property to avoid conflict
                 CategoryName = p.Category.Name,
                 p.StockQuantity
             })
@@ -45,7 +44,6 @@ public class StockManagementController : ControllerBase
             .Select(p => new {
                 p.Id,
                 p.Name,
-                // FIX: Explicitly name the category property here as well
                 CategoryName = p.Category.Name,
                 p.StockQuantity
             })

@@ -21,7 +21,7 @@
       <tr *ngFor="let item of items">
         <td>
           <div class="product-info">
-            <img [src]="item.product.imageUrl || 'https://placehold.co/100x100?text=No+Image'" alt="{{ item.product.name }}">
+            <img [src]="resolveImageUrl(item.product.imageUrl)" alt="{{ item.product.name }}">
             <div>
               <strong>{{ item.product.name }}</strong>
               <p>{{ item.product.category?.name || 'Uncategorized' }}</p>

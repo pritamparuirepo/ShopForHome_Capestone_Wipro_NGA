@@ -1,0 +1,17 @@
+Name,Description,Price,ImageUrl,CategoryId,StockQuantity
+Sony WH-1000XM5 Wireless Headphones,"Industry-leading noise canceling headphones with a new design and exceptional sound quality.",399.99,https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Sony_WH-1000XM5_product_shot.jpg/1280px-Sony_WH-1000XM5_product_shot.jpg,1,85
+Samsung Galaxy S24 Ultra,"A premium smartphone with a powerful camera system, S Pen, and a vibrant display.",1299.99,https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Samsung_Galaxy_S24_Ultra_Titanium_Gray_S-Pen.jpg/1024px-Samsung_Galaxy_S24_Ultra_Titanium_Gray_S-Pen.jpg,1,50
+Logitech MX Master 3S Mouse,"An iconic performance mouse with quiet clicks, 8K DPI tracking, and MagSpeed scrolling.",99.99,https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Logitech_MX_Master_3_mouse.png/1280px-Logitech_MX_Master_3_mouse.png,1,120
+"Dune" by Frank Herbert,"The classic science fiction epic set on the desert planet Arrakis.",15.99,https://upload.wikimedia.org/wikipedia/en/d/de/Dune-Frank_Herbert_%281965%29_First_edition.jpg,2,250
+"The Psychology of Money" by Morgan Housel,"Timeless lessons on wealth, greed, and happiness through 19 short stories.",18.50,https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590029385l/41881472.jpg,2,300
+"Atomic Habits" by James Clear,"An easy & proven way to build good habits & break bad ones.",21.99,https://i.ibb.co/8Y4LhBf/atomic-habits.jpg,2,400
+Nespresso VertuoPlus Coffee Machine,"A versatile single-serve coffee and espresso system that brews five different cup sizes.",149.95,https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Nespresso_VertuoPlus_Deluxe_Titan_and_Aeroccino_3.png/1280px-Nespresso_VertuoPlus_Deluxe_Titan_and_Aeroccino_3.png,3,75
+Instant Pot Duo 7-in-1 Pressure Cooker,"Combines 7 kitchen appliances in one: pressure cooker, slow cooker, rice cooker, and more.",89.99,https://i.ibb.co/LQr9mQ8/instant-pot.jpg,3,150
+Dyson V11 Cordless Vacuum Cleaner,"An intelligent, powerful cordless vacuum with fade-free battery power and a real-time display.",599.00,https://i.ibb.co/mF935hY/dyson-vacuum.jpg,3,40
+Nike Air Force 1 '07 Shoes,"The iconic basketball-inspired sneaker that offers timeless style and all-day comfort.",110.00,https://i.ibb.co/9vP6QGg/nike-af1.jpg,4,200
+Levi's 501 Original Fit Jeans,"The original blue jean since 1873, featuring a classic straight leg and button fly.",69.50,https://i.ibb.co/s55QG9C/levis-501.jpg,4,350
+Ray-Ban Classic Aviator Sunglasses,"A timeless model that combines great aviator styling with exceptional quality and comfort.",163.00,https://i.ibb.co/pwnP4D1/ray-ban-aviator.jpg,4,180
+YETI Tundra 45 Cooler,"A premium cooler with legendary toughness and ice retention for outdoor adventures.",299.99,https://i.ibb.co/v3Hw1yS/yeti-cooler.jpg,5,60
+Manduka PRO Yoga Mat,"An ultra-dense and spacious performance yoga mat with a lifetime guarantee.",129.00,https://i.ibb.co/8mQf2Xf/manduka-mat.jpg,5,110
+The North Face Borealis Backpack,"A versatile and comfortable backpack perfect for the trail or your daily commute.",99.00,https://i.ibb.co/2Z58jM6/north-face-backpack.jpg,5,95
+

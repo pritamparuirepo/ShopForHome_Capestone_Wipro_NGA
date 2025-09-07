@@ -25,7 +25,7 @@ public class WishlistController : ControllerBase
     public async Task<IActionResult> GetWishlistItems()
     {
         var userId = GetUserId();
-        // Use the new DbSet name here
+        
         var wishlistItems = await _context.UserFavorites
             .Where(w => w.UserId == userId)
             .Include(w => w.Product)
@@ -40,7 +40,7 @@ public class WishlistController : ControllerBase
     {
         var userId = GetUserId();
         
-        // Use the new DbSet name here
+        
         var existingItem = await _context.UserFavorites
             .FirstOrDefaultAsync(w => w.UserId == userId && w.ProductId == wishlistDto.ProductId);
 
@@ -55,7 +55,7 @@ public class WishlistController : ControllerBase
             ProductId = wishlistDto.ProductId
         };
 
-        // Use the new DbSet name here
+        
         _context.UserFavorites.Add(wishlistItem);
         await _context.SaveChangesAsync();
 
@@ -66,7 +66,7 @@ public class WishlistController : ControllerBase
     public async Task<IActionResult> RemoveFromWishlist(int productId)
     {
         var userId = GetUserId();
-        // Use the new DbSet name here
+        
         var wishlistItem = await _context.UserFavorites
             .FirstOrDefaultAsync(w => w.UserId == userId && w.ProductId == productId);
 
@@ -75,7 +75,7 @@ public class WishlistController : ControllerBase
             return NotFound();
         }
 
-        // Use the new DbSet name here
+    
         _context.UserFavorites.Remove(wishlistItem);
         await _context.SaveChangesAsync();
 
@@ -87,3 +87,4 @@ public class WishlistDto
 {
     public int ProductId { get; set; }
 }
+

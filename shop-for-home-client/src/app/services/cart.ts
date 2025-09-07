@@ -3,9 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap } from 'rxjs';
 import { ProductModel } from '../model/product-model'; // Ensure this path is correct
 
-// --- START: FIX ---
-// We define and EXPORT the CartItem interface here. This makes it available
-// for any other file in your application to import and use.
+
 export interface CartItem {
   id: number;
   productId: number;
@@ -13,7 +11,7 @@ export interface CartItem {
   userId: string;
   product: ProductModel; // This creates the nested product object
 }
-// --- END: FIX ---
+
 
 @Injectable({
   providedIn: 'root'

@@ -66,7 +66,7 @@ namespace ShopForHome.Api.Controllers
             return Ok();
         }
 
-        // --- START: New Endpoint to Update Quantity ---
+        
         // PUT: api/cart
         [HttpPut]
         public async Task<IActionResult> UpdateCartQuantity([FromBody] CartItemDto cartItemDto)

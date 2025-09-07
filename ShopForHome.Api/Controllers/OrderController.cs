@@ -64,12 +64,12 @@ public class OrdersController : ControllerBase
 
             finalTotal = Math.Max(0, subtotal - appliedUserCoupon.Coupon.DiscountAmount);
 
-            // --- START: FIX ---
+            // -----
             // Mark the coupon as used and explicitly tell the context to track this change.
             // This ensures the update is saved to the database.
             appliedUserCoupon.IsUsed = true;
             _context.Entry(appliedUserCoupon).State = EntityState.Modified;
-            // --- END: FIX ---
+            // ---  ---
         }
 
         var order = new Order
